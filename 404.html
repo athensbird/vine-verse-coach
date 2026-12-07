@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vine — Verse Memory Coach</title>
+<script>
+/* GitHub Pages has no server-side routing: send /<base>/<tab> to /<base>/?/<tab>, and index.html restores the path. */
+(function (l) {
+  var m = l.pathname.match(/^(.*?\/)(overview|verses|basics|isaiah|jeremiah|ezekiel|daniel|listen|ezra)\/?$/);
+  var base = m ? m[1] : '/' + (l.pathname.split('/')[1] || '') + '/';
+  var tab = m ? m[2] : '';
+  var q = l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '';
+  l.replace(l.protocol + '//' + l.host + base + (tab ? '?/' + tab + q : (l.search || '')) + l.hash);
+}(window.location));
+</script>
+</head>
+<body></body>
+</html>

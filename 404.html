@@ -6,7 +6,7 @@
 <script>
 /* GitHub Pages has no server-side routing: send /<base>/<tab> to /<base>/?/<tab>, and index.html restores the path. */
 (function (l) {
-  var m = l.pathname.match(/^(.*?\/)(overview|verses|basics|isaiah|jeremiah|ezekiel|daniel|listen|ezra)\/?$/);
+  var m = l.pathname.match(/^(.*?\/)(overview|verses|basics|isaiah|jeremiah|ezekiel|daniel|listen|ezra|colossians)\/?$/);
   var base = m ? m[1] : '/' + (l.pathname.split('/')[1] || '') + '/';
   var tab = m ? m[2] : '';
   var q = l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '';

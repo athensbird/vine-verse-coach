@@ -1085,7 +1085,7 @@ function WnGreek({ words }) {
 }
 function WnVCard({ verseRef, kind, why, dk, playing, setPlaying }) {
   const s = useWn(), v = WN_ALL_MAP[verseRef];
-  const [shown, setShown] = (0, l.useState)(false), [scaf, setScaf] = (0, l.useState)(false), [typing, setTyping] = (0, l.useState)(false);
+  const [shown, setShown] = (0, l.useState)(false), [scaf, setScaf] = (0, l.useState)(false), [hook, setHook] = (0, l.useState)(false), [typing, setTyping] = (0, l.useState)(false);
   const [typed, setTyped] = (0, l.useState)(``), [res, setRes] = (0, l.useState)(null), [greek, setGreek] = (0, l.useState)(false);
   const isNew = kind === `new`, browse = kind === `browse`;
   const done = isNew || browse ? !!s.mem[verseRef] : !!s.rev[dk + `|` + verseRef];
@@ -1100,12 +1100,13 @@ function WnVCard({ verseRef, kind, why, dk, playing, setPlaying }) {
     gh(`div`, { className: `wn-ref-row` }, gh(`div`, { className: `ref` }, verseRef), gh(WnListen, { full: wnAudioRef(verseRef), playing, setPlaying })),
     gh(`div`, { className: `verse-text${shown ? `` : ` blurred`}` }, wnHl(words)),
     scaf && gh(`div`, { className: `scaffold` }, words.map(w => { const m = w.match(/[A-Za-z0-9]/); return m ? m[0] + `.` : `·`; }).join(` `)),
-    v.hook && gh(`div`, { className: `gal-watch` }, gh(`b`, null, `Memory hook: `), v.hook),
+    hook && v.hook && gh(`div`, { className: `gal-watch` }, gh(`b`, null, `Memory hook: `), v.hook),
     s.mem[verseRef] && gh(WnChain, { s, ref: verseRef }),
     gh(`div`, { className: `btn-row` },
       gh(`button`, { className: `btn secondary`, onClick: () => setShown(x => !x) }, shown ? `Hide text` : `Reveal text`),
       gh(`button`, { className: `btn secondary`, onClick: () => setScaf(x => !x) }, scaf ? `Hide scaffold` : `First-letter scaffold`),
-      gh(`button`, { className: `btn secondary`, onClick: () => { setShown(false); setScaf(false); setRes(null); setTyped(``); setTyping(x => !x); } }, typing ? `Close quiz` : `Quiz me`),
+      v.hook && gh(`button`, { className: `btn secondary`, onClick: () => setHook(x => !x) }, hook ? `Hide memory hook` : `Memory hook`),
+      gh(`button`, { className: `btn secondary`, onClick: () => { setShown(false); setScaf(false); setHook(false); setRes(null); setTyped(``); setTyping(x => !x); } }, typing ? `Close quiz` : `Quiz me`),
       greekWords && gh(`button`, { className: `btn secondary`, onClick: () => setGreek(x => !x) }, greek ? `Hide Greek interlinear` : `Show Greek interlinear`),
       gh(`button`, { className: `btn done-btn`, onClick: toggle }, browse ? (done ? `Unmark memorized` : `✓ Mark as memorized`) : `✓ ` + (isNew ? `Mark as memorized` : `Mark as reviewed`))),
     greek && greekWords && gh(WnGreek, { words: greekWords }),
